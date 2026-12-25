@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b33">
+<title>HOPMOS Christmas Carnival 2026</title>
+<style>
+:root{--navy:#071b33;--blue:#103c65;--gold:#ffd166;--red:#e63946;--green:#2a9d8f;--cream:#fff8e8}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:radial-gradient(circle at 18% 0%,#246b83 0,#123d5b 32%,#071b33 72%);color:#fff;min-height:100vh}
+header{text-align:center;padding:30px 16px 20px}header .tag{color:var(--gold);font-weight:700;letter-spacing:2px;font-size:.8rem}h1{font-size:clamp(2rem,6vw,3.5rem);margin:10px 0}header p{color:#d8e7f5;max-width:650px;margin:0 auto;line-height:1.5}
+main{width:min(1100px,94%);margin:auto}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat,.panel,.game-card,.ad{background:linear-gradient(145deg,#ffffff1c,#ffffff09);border:1px solid #ffffff30;border-radius:20px;padding:18px;backdrop-filter:blur(8px);box-shadow:0 12px 30px #00000020}.stat{text-align:center}.stat small{display:block;color:#c7d8e8}.stat strong{font-size:1.6rem;color:var(--gold);display:block;margin-top:6px}
+h2{margin:0 0 12px}.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:14px 0 24px}.game-card{position:relative;overflow:hidden;transition:transform .2s,border-color .2s}.game-card:before{content:'';position:absolute;width:110px;height:110px;border-radius:50%;background:#ffd16618;right:-38px;top:-38px}.game-card:hover{transform:translateY(-4px);border-color:#ffd16688}.game-card h3{margin:8px 0;position:relative}.emoji{font-size:2.5rem;position:relative}.game-card p,.muted{color:#d5e2ef;line-height:1.45;font-size:.94rem}.game-card button,.action{border:0;border-radius:10px;padding:11px 15px;font-weight:700;cursor:pointer;background:var(--gold);color:#172033}.game-card button:disabled{background:#778899;color:#eee;cursor:not-allowed}.game-card button{box-shadow:0 5px 0 #b27d20;transition:transform .12s}.game-card button:active{transform:translateY(3px);box-shadow:0 2px 0 #b27d20}.panel{margin:18px 0}.panel p{line-height:1.5;color:#d5e2ef}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row input,.row select{flex:1;min-width:145px;padding:12px;border-radius:9px;border:1px solid #b8c9d8;font-size:1rem}.action.secondary{background:#d9e7f5}.action.green{background:#56d6a3}.action.red{background:#ff9a9e}
+.ad{margin:20px 0;background:linear-gradient(110deg,#fff2cc,#fff);color:#10233a;border:0;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}.ad p{margin:5px 0;color:#334}.ad a{display:inline-block;background:#0b6b49;color:#fff;text-decoration:none;padding:12px 16px;border-radius:10px;font-weight:bold}
+#gameArea{display:none;background:linear-gradient(145deg,#fffdf6,#e8f4ff);color:#14253a;border:3px solid #ffd166;border-radius:22px;padding:18px;margin:18px 0;box-shadow:0 18px 45px #0005}.gameTop{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.gameTop button{background:#dbe7f1;border:0;border-radius:8px;padding:9px 12px;cursor:pointer}#playArea{min-height:220px;display:grid;place-items:center;text-align:center;padding:15px}.bigButton{font-size:1.15rem;padding:16px 22px;border:0;border-radius:12px;background:#0d6b55;color:white;font-weight:bold;cursor:pointer}.gift{font-size:5rem;cursor:pointer;border:0;background:transparent}.memoryGrid{display:grid;grid-template-columns:repeat(4,65px);gap:8px;justify-content:center}.memoryGrid button{height:65px;font-size:1.7rem;border:0;border-radius:10px;background:#dce9f5;cursor:pointer}.wheelWrap{position:relative;width:250px;height:250px;margin:14px auto 18px}.wheel{width:250px;height:250px;border-radius:50%;border:10px solid #f6c453;background:conic-gradient(#e94b5b 0deg 45deg,#f8c84e 45deg 90deg,#299f8e 90deg 135deg,#4d8fe8 135deg 180deg,#e94b5b 180deg 225deg,#f8c84e 225deg 270deg,#299f8e 270deg 315deg,#4d8fe8 315deg 360deg);display:block;position:relative;box-shadow:0 8px 18px #172b4533,inset 0 0 0 3px #ffffff88;transition:transform 3.2s cubic-bezier(.12,.75,.15,1)}.wheel:after{content:'H';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#fff8e8;border:4px solid #c58b25;display:grid;place-items:center;color:#17324d;font-size:1.25rem;font-weight:900}.wheelLabels{position:absolute;inset:0;pointer-events:none}.wheelLabels span{position:absolute;left:50%;top:50%;font-weight:900;color:#fff;text-shadow:0 2px 4px #172b45;font-size:15px;width:54px;text-align:center;margin-left:-27px;margin-top:-10px}.wheelPointer{position:absolute;z-index:2;top:-9px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:17px solid transparent;border-right:17px solid transparent;border-top:0;border-bottom:34px solid #142d48;filter:drop-shadow(0 3px 2px #0005)}.target{font-size:3.5rem;cursor:pointer;border:0;background:transparent;animation:bob 1.2s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-12px) rotate(12deg)}}.scratch{background:#b7c5d3;color:#15283b;border:2px dashed #64798c;border-radius:12px;padding:35px;cursor:pointer;font-weight:bold;max-width:300px}.tileBoard{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;width:min(100%,540px);margin:12px auto}.revealTile{aspect-ratio:1;border:2px solid #d7a83f;border-radius:10px;background:linear-gradient(145deg,#e94b5b,#a91f38);color:#fff;font-size:clamp(1rem,4vw,1.6rem);font-weight:900;cursor:pointer;box-shadow:0 3px 0 #7c1d30;transition:transform .15s,background .15s}.revealTile:active{transform:scale(.94)}.revealTile.revealed{background:linear-gradient(145deg,#fff1bf,#ffd166);color:#17324d;border-color:#d7a83f;box-shadow:none;cursor:default}.timerBar{height:10px;background:#dbe5ee;border-radius:20px;overflow:hidden;width:min(100%,540px);margin:8px auto}.timerBar span{display:block;height:100%;width:100%;background:linear-gradient(90deg,#2a9d8f,#ffd166);transition:width 1s linear}
+.notice{font-size:.85rem;color:#b9ccdc}#enrolPanel{border:2px solid #ffd166}#enrolPanel p{margin:10px 0}#enrolBtn:disabled{opacity:.45;cursor:not-allowed}.hidden{display:none!important}footer{text-align:center;padding:25px;color:#a9bfd2;font-size:.85rem}
+@media(max-width:560px){.stats{grid-template-columns:1fr}.ad{display:block}.ad a{margin-top:10px}.memoryGrid{grid-template-columns:repeat(4,58px)}.memoryGrid button{height:58px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="tag">HOPMOS LTD PRESENTS</div>
+ <h1>🎄 Christmas Carnival 2026 🎅</h1>
+ <p>Play the games, test your luck and collect points in the Christmas challenge. Merry Christmas from all of us at HOPMOS LTD!</p>
+</header>
+<main>
+ <section class="panel" id="enrolPanel">
+  <h2>📜 Quick Campaign Rules</h2>
+  <p><strong>Ends:</strong> 31 December 2026. You must be 18+ and use one genuine account.</p>
+  <p><strong>Game access:</strong> You get one first play of each game. After a game is played, replaying it requires free-trial credits won from the Free Trial Wheel. The wheel awards 0 to 5 free trials.</p>
+  <p><strong>Withdrawal:</strong> Minimum 5,000 points. The cash conversion rate will be announced before withdrawals open. An approved payout has a 15% withdrawal deduction; you receive 85%. No upfront payment is required.</p>
+  <p><strong>Fair play & privacy:</strong> Fake accounts, bots or manipulated scores may be disqualified. Details submitted are used to administer the campaign and verify/process approved payouts. Never share your PIN, password or OTP.</p>
+  <p><strong>Rewards and contact:</strong> Payouts are subject to eligibility checks and the available reward budget. HOPMOS LTD: 08053634544.</p>
+  <label style="display:flex;gap:10px;align-items:flex-start;margin:16px 0;color:#fff"><input type="checkbox" id="agreeRules" style="margin-top:4px;transform:scale(1.2)"> <span>I am 18 or older and agree to these campaign rules.</span></label>
+  <button class="action" id="enrolBtn" disabled>Agree & Enrol</button>
+  <p class="notice" id="enrolNotice">Please accept the rules before entering.</p> </section>
+ <div id="participantContent" class="hidden">
+ <section class="stats">
+  <div class="stat"><small>YOUR POINTS</small><strong id="points">0</strong></div>
+  <div class="stat"><small>GAMES PLAYED</small><strong id="played">0 / 5</strong></div>
+  <div class="stat"><small>MINIMUM TO WITHDRAW</small><strong>5,000</strong></div>
+ </section>
+
+ <section>
+  <h2>🎁 Choose a game</h2>
+  <section class="panel" id="freeTrialPanel">
+   <h2>🎡 Free Trial Wheel</h2>
+   <p>Play a game once to unlock the wheel. Spin to win 0–5 free-trial credits, then use those credits to replay any game.</p>
+   <div class="wheelWrap"><div class="wheelPointer"></div><div class="wheel" id="freeTrialWheel"><div class="wheelLabels">
+    <span style="transform:rotate(30deg) translateY(-88px)">0</span><span style="transform:rotate(90deg) translateY(-88px)">1</span><span style="transform:rotate(150deg) translateY(-88px)">2</span><span style="transform:rotate(210deg) translateY(-88px)">3</span><span style="transform:rotate(270deg) translateY(-88px)">4</span><span style="transform:rotate(330deg) translateY(-88px)">5</span>
+   </div></div></div>
+   <p style="text-align:center"><strong>Free-trial credits: <span id="freeTrials">0</span></strong></p>
+   <p id="freeTrialMessage" class="muted" style="text-align:center">Play any game once to earn your first spin.</p>
+   <div style="text-align:center"><button class="action" id="spinFreeTrial" disabled>🎡 Spin to unlock free trials</button></div>
+  </section>
+  <div class="games" id="games">
+   <article class="game-card"><div class="emoji">🎁</div><h3>Santa's Gift Tap</h3><p>Open the mystery gift and reveal your points.</p><button data-game="gift">Play game</button></article>
+   <article class="game-card"><div class="emoji">🧠</div><h3>Christmas Memory</h3><p>Match 15 pairs across 30 Christmas cards.</p><button data-game="memory">Play game</button></article>
+   <article class="game-card"><div class="emoji">🎡</div><h3>Lucky Christmas Wheel</h3><p>Spin once and see what the wheel brings.</p><button data-game="wheel">Play game</button></article>
+   <article class="game-card"><div class="emoji">❄️</div><h3>Snowflake Catch</h3><p>Tap the falling snowflake before it disappears.</p><button data-game="snow">Play game</button></article>
+   <article class="game-card"><div class="emoji">✨</div><h3>Scratch & Reveal</h3><p>Reveal your Christmas surprise.</p><button data-game="scratch">Play game</button></article>
+  </div>
+ </section>
+
+ <section id="gameArea">
+  <div class="gameTop"><h2 id="gameTitle">Game</h2><button id="closeGame">Close game</button></div>
+  <div id="playArea"></div>
+  <p id="gameMessage" class="muted" style="color:#34495e;text-align:center"></p>
+ </section>
+
+ <section class="panel">
+  <h2>🧪 Testing mode</h2>
+  <p>Each game can be played once for free. After that, use free-trial credits won on the wheel to replay any game.</p>
+  <p class="notice">This is a browser-based demo. For a public launch, game history, free-trial credits and wheel results should be verified and stored securely on a server.</p>
+  <p id="unlockStatus" class="muted">Play any game once to unlock the Free Trial Wheel.</p>
+ </section>
+
+ <section class="panel">
+  <h2>💰 Convert points to cash</h2>
+  <p>Your points become eligible for a withdrawal request when you reach at least <strong>5,000 points</strong>. An announced cash amount will be subject to a <strong>15% withdrawal deduction</strong> from the approved payout; you receive the remaining 85%. No fee is collected upfront.</p>
+  <p id="cashEstimate">Your current points are not yet eligible.</p>
+  <button class="action" id="convertBtn" disabled>Convert to Cash</button>
+  <p class="notice">The cash conversion rate and available reward budget must be confirmed before real payments begin. Submitting opens WhatsApp with your request; review the message before sending. Bank details are personal information.</p>
+  <div id="withdrawForm" class="hidden">
+   <h3>Withdrawal request</h3>
+   <p>Your withdrawal request and bank details will be sent to HOPMOS LTD on WhatsApp. Do not enter your card PIN, password or OTP.</p>
+   <div class="row" style="margin:10px 0"><input id="accountName" placeholder="Account name"><input id="bankName" placeholder="Bank name"></div>
+   <div class="row" style="margin:10px 0"><input id="accountNumber" inputmode="numeric" maxlength="10" placeholder="10-digit account number"><button class="action green" id="submitRequest">Submit request</button></div>
+   <p id="withdrawMessage" class="muted"></p>
+  </div>
+ </section>
+
+ <section class="ad">
+  <div><strong>Need a professional website for your business?</strong><p>Let HOPMOS LTD help you build a website for your business, brand or service.</p><strong>Call / WhatsApp: 08053634544</strong></div>
+  <a href="https://wa.me/2348053634544?text=Hello%20HOPMOS%20LTD%2C%20I%20need%20a%20website%20for%20my%20business." target="_blank" rel="noopener">Contact HOPMOS LTD</a>
+ </section>
+ <p class="notice">Campaign Ends 31st December, 2026.</p>
+ </div>
+</main>
+<footer>© 2026 HOPMOS LTD · Merry Christmas & Happy New Year 🎄</footer>
+
+<script>
+(() => {
+ const KEY='hopmosCarnivalDemoV1';
+ const initial={points:0,played:[],extra:0,lastPlayed:{},playCount:0,requests:[],freeTrials:0,freeSpinReady:false};
+ let data;
+ try{data={...initial,...JSON.parse(localStorage.getItem(KEY)||'{}')};data.lastPlayed=data.lastPlayed||{};data.played=Array.isArray(data.played)?data.played:[];data.freeTrials=Number(data.freeTrials)||0;data.freeSpinReady=!!data.freeSpinReady;data.playCount=data.playCount||0}catch{data={...initial}}
+ const $=id=>document.getElementById(id);
+ const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
+ const enrolledKey='hopmosCarnivalEnrolled2026';
+ const enrolled=localStorage.getItem(enrolledKey)==='yes';
+ if(enrolled){$('enrolPanel').classList.add('hidden');$('participantContent').classList.remove('hidden')}
+ $('agreeRules').checked=false;
+ $('agreeRules').onchange=()=>{$('enrolBtn').disabled=!$('agreeRules').checked};
+ $('enrolBtn').onclick=()=>{
+  if(!$('agreeRules').checked)return;
+  localStorage.setItem(enrolledKey,'yes');
+  $('enrolPanel').classList.add('hidden');
+  $('participantContent').classList.remove('hidden');
+ };
+
+ const gameNames={gift:"Santa's Gift Tap",memory:"Christmas Memory",wheel:"Lucky Christmas Wheel",snow:"Snowflake Catch",scratch:"Scratch & Reveal"};
+ let activeGame=null,gameTimer=null,finishGame=null;
+ function hasFirstPlay(id){return Array.isArray(data.played)&&data.played.includes(id)}
+ function canPlay(id){return !hasFirstPlay(id)||data.freeTrials>0}
+ function formatRemaining(ms){const total=Math.ceil(ms/1000),m=Math.floor(total/60),sec=total%60;return m+'m '+String(sec).padStart(2,'0')+'s'}
+ function render(){
+  $('points').textContent=data.points.toLocaleString();
+  $('played').textContent=data.playCount+' plays';
+  document.querySelectorAll('[data-game]').forEach(b=>{
+   const id=b.dataset.game, first=!hasFirstPlay(id);
+   b.disabled=!first&&data.freeTrials<=0;
+   b.textContent=first?'Play first free hand':(data.freeTrials>0?'Use 1 free trial':'Locked — spin the wheel');
+  });
+  $('freeTrials').textContent=data.freeTrials||0;
+  $('spinFreeTrial').disabled=!data.freeSpinReady;
+  $('spinFreeTrial').textContent=data.freeSpinReady?'🎡 Spin to unlock free trials':'Wheel unlocks after a game is played';
+  $('unlockStatus').textContent=data.freeTrials>0
+   ? 'You have '+data.freeTrials+' free-trial credit(s) to replay any game.'
+   : 'First plays are available once per game. Spin the wheel after playing to win replay credits.';
+  const eligible=data.points>=5000;
+  $('cashEstimate').textContent=eligible?'You have reached the 5,000-point minimum. Cash conversion rate is subject to the published campaign rules.':'You need '+Math.max(0,5000-data.points).toLocaleString()+' more points to reach the withdrawal minimum.';
+  $('convertBtn').disabled=!eligible;
+ }
+ function closeGame(){clearTimeout(gameTimer);activeGame=null;$('gameArea').style.display='none';}
+ $('closeGame').onclick=closeGame;
+ function finish(points,message){
+  if(!activeGame)return;
+  data.points+=points;data.lastPlayed[activeGame]=Date.now();data.playCount++;
+  if(!hasFirstPlay(activeGame)){data.played.push(activeGame)}
+  data.freeSpinReady=true;save();
+  $('gameMessage').textContent=message+' You earned '+points+' points!';
+  $('playArea').innerHTML='<div><div style="font-size:3rem">🎉</div><h3>Well done!</h3><p>You earned <b>'+points+' points</b>.</p><button class="bigButton" id="doneBtn">Back to games</button></div>';
+  $('doneBtn').onclick=()=>{closeGame();render()};
+  render();
+ }
+ function start(id){
+  if(!canPlay(id))return;
+  if(hasFirstPlay(id)){data.freeTrials=Math.max(0,data.freeTrials-1);save();render()}
+  activeGame=id;$('gameArea').style.display='block';$('gameTitle').textContent=gameNames[id];$('gameMessage').textContent='';
+  $('gameArea').scrollIntoView({behavior:'smooth',block:'start'});
+  const area=$('playArea');
+  if(id==='gift'){
+   area.innerHTML='<div><p>Tap the gift to open your surprise!</p><button class="gift" id="giftTap">🎁</button></div>';
+   $('giftTap').onclick=()=>finish(10+Math.floor(Math.random()*21),'The gift is open!');
+  }else if(id==='memory'){
+   const symbols=['🎄','🎅','⭐','🔔','🎁','❄️','🦌','🍭','🧦','⛄','🕯️','🍪','🎀','🛷','🌟'];
+   const cards=[...symbols,...symbols];
+   for(let i=cards.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cards[i],cards[j]]=[cards[j],cards[i]]}
+   area.innerHTML='<div style="width:100%"><p>Match all 15 pairs among the 30 cards.</p><div class="memoryGrid" id="memoryGrid"></div><p id="memoryStatus">0 / 15 pairs found</p></div>';
+   const grid=$('memoryGrid');
+   grid.style.gridTemplateColumns='repeat(6,minmax(0,1fr))';
+   grid.style.maxWidth='520px';
+   let first=null,matched=0,lock=false;
+   cards.forEach((v,i)=>{const b=document.createElement('button');b.textContent='❔';b.dataset.value=v;b.dataset.index=i;b.style.width='100%';b.style.height='58px';b.style.fontSize='1.35rem';b.onclick=()=>{
+    if(lock||b.classList.contains('matched')||b===first)return;
+    b.textContent=v;
+    if(!first){first=b;return}
+    if(first.dataset.value===v){first.classList.add('matched');b.classList.add('matched');first.disabled=b.disabled=true;first=null;matched++;$('memoryStatus').textContent=matched+' / 15 pairs found';if(matched===15)finish(50,'You matched all 15 pairs!')}
+    else{lock=true;const prev=first;first=null;setTimeout(()=>{prev.textContent='❔';b.textContent='❔';lock=false},700)}
+   };grid.appendChild(b)});
+  }else if(id==='wheel'){
+   area.innerHTML='<div style="width:100%"><p>Spin the wheel and see where the pointer lands!</p><div class="wheelWrap"><div class="wheelPointer"></div><div class="wheel" id="prizeWheel"><div class="wheelLabels"><span style="transform:rotate(22.5deg) translateY(-88px)">10</span><span style="transform:rotate(67.5deg) translateY(-88px)">20</span><span style="transform:rotate(112.5deg) translateY(-88px)">30</span><span style="transform:rotate(157.5deg) translateY(-88px)">40</span><span style="transform:rotate(202.5deg) translateY(-88px)">50</span><span style="transform:rotate(247.5deg) translateY(-88px)">60</span><span style="transform:rotate(292.5deg) translateY(-88px)">80</span><span style="transform:rotate(337.5deg) translateY(-88px)">100</span></div></div></div><p style="font-size:.85rem;color:#52677c">Possible points: 10 · 20 · 30 · 40 · 50 · 60 · 80 · 100</p><button class="bigButton" id="spin">🎡 SPIN NOW</button></div>';
+   $('spin').onclick=()=>{const b=$('spin'),wheel=$('prizeWheel');b.disabled=true;b.textContent='Spinning...';const values=[10,20,30,40,50,60,80,100];const index=Math.floor(Math.random()*values.length);const degrees=360*5+(360-(index*45+22.5));wheel.style.transform='rotate('+degrees+'deg)';setTimeout(()=>finish(values[index],'The pointer landed on '+values[index]+' points!'),3300)};
+  }else if(id==='snow'){
+   area.innerHTML='<div><p>Tap the snowflake before the timer ends!</p><div id="timer" style="font-size:1.3rem">5 seconds</div><button class="target" id="snowTarget">❄️</button></div>';
+   let time=5;$('snowTarget').onclick=()=>finish(20,'You caught the snowflake!');
+   gameTimer=setInterval(()=>{time--;$('timer').textContent=time+' seconds';if(time<=0){clearInterval(gameTimer);if(activeGame==='snow')finish(5,'Time is up! You earned a few participation points.')}},1000);
+  }else if(id==='scratch'){
+   area.innerHTML='<div style="width:100%"><p>Reveal as many of the 30 mystery tiles as you can in 60 seconds. Each tile hides a small point prize.</p><h3 id="revealTimer" style="margin:8px 0;color:#c23b4b">⏱ 60 seconds</h3><div class="timerBar"><span id="revealProgress"></span></div><div class="tileBoard" id="tileBoard"></div><p id="tileCount">0 / 30 tiles revealed</p></div>';
+   let seconds=60,revealed=0,total=0,ended=false;
+   const prizes=[1,2,3,5,0,2,4,1,3,0,5,2,1,4,3,2,0,5,1,3,2,4,1,0,5,2,3,1,4,2];
+   const shuffled=prizes.slice().sort(()=>Math.random()-.5);
+   const board=$('tileBoard');
+   shuffled.forEach((prize,i)=>{const tile=document.createElement('button');tile.className='revealTile';tile.textContent='?';tile.setAttribute('aria-label','Mystery tile '+(i+1));tile.onclick=()=>{if(ended||tile.classList.contains('revealed'))return;tile.classList.add('revealed');tile.textContent=prize===0?'✦':'+'+prize;revealed++;total+=prize;$('tileCount').textContent=revealed+' / 30 tiles revealed · '+total+' points so far';if(revealed===30)endReveal('You revealed all 30 tiles!')};board.appendChild(tile)});
+   function endReveal(message){if(ended)return;ended=true;clearInterval(gameTimer);finish(total,message)}
+   gameTimer=setInterval(()=>{seconds--;$('revealTimer').textContent='⏱ '+seconds+' seconds';$('revealProgress').style.width=(seconds/60*100)+'%';if(seconds<=0)endReveal('Time is up!');},1000);
+  }
+ }
+ $('spinFreeTrial').onclick=()=>{
+  if(!data.freeSpinReady)return;
+  const button=$('spinFreeTrial'),wheel=$('freeTrialWheel');
+  data.freeSpinReady=false;button.disabled=true;button.textContent='Spinning...';save();
+  const award=Math.floor(Math.random()*6);
+  const degrees=360*5+(360-(award*60+30));
+  wheel.style.transform='rotate('+degrees+'deg)';
+  setTimeout(()=>{
+   data.freeTrials=(data.freeTrials||0)+award;
+   $('freeTrialMessage').textContent=award===0?'The pointer landed on 0. No free trial this time.':'The pointer landed on '+award+'. You won '+award+' free-trial credit(s)!';
+   save();render();
+  },3300);
+ };
+ document.querySelectorAll('[data-game]').forEach(b=>b.addEventListener('click',()=>start(b.dataset.game)));
+ $('convertBtn').onclick=()=>{$('withdrawForm').classList.remove('hidden');$('withdrawForm').scrollIntoView({behavior:'smooth',block:'center'})};
+ $('submitRequest').onclick=()=>{
+  const name=$('accountName').value.trim(),bank=$('bankName').value.trim(),acct=$('accountNumber').value.trim();
+  if(!name||!bank||!/^\d{10}$/.test(acct)){$('withdrawMessage').textContent='Please enter the account name, bank and a valid 10-digit account number.';return}
+  const message=['HOPMOS CHRISTMAS CARNIVAL 2026 — WITHDRAWAL REQUEST','Account name: '+name,'Bank: '+bank,'Account number: '+acct,'Points balance: '+data.points,'Minimum withdrawal: 5,000 points','Please review this request and verify eligibility.'].join('\n');
+  const whatsappUrl='https://wa.me/2348053634544?text='+encodeURIComponent(message);
+  $('withdrawMessage').textContent='WhatsApp is opening with your withdrawal request. Review the details and press Send in WhatsApp to submit it.';
+  window.open(whatsappUrl,'_blank','noopener');
+ };
+ render();
+ setInterval(render,1000);
+})();
+</script>
+</body>
+</html>
