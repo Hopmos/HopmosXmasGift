@@ -27,7 +27,7 @@ h2{margin:0 0 12px}.games{display:grid;grid-template-columns:repeat(auto-fit,min
  <section class="panel" id="enrolPanel">
   <h2>📜 Quick Campaign Rules</h2>
   <p><strong>Ends:</strong> 31 December 2026. You must be 18+ and use one genuine account.</p>
-  <p><strong>Game access:</strong> You get one first play of each game. After a game is played, replaying it requires free-trial credits won from the Free Trial Wheel. The wheel awards 0 to 5 free trials.</p>
+  <p><strong>Game access:</strong> In each round you get one free play of each of the five games and one spin of the Free Trial Wheel, which awards 0 to 5 free trials for replaying games. When all five games, your spin and your free trials are used, everything locks for 1 hour. Then a new round opens. Rounds continue until the campaign ends on 31 December 2026.</p>
   <p><strong>Withdrawal:</strong> Minimum 5,000 points. The cash conversion rate will be announced before withdrawals open. An approved payout has a 15% withdrawal deduction; you receive 85%. No upfront payment is required.</p>
   <p><strong>Fair play & privacy:</strong> Fake accounts, bots or manipulated scores may be disqualified. Details submitted are used to administer the campaign and verify/process approved payouts. Never share your PIN, password or OTP.</p>
   <p><strong>Rewards and contact:</strong> Payouts are subject to eligibility checks and the available reward budget. HOPMOS LTD: 08053634544.</p>
@@ -45,7 +45,7 @@ h2{margin:0 0 12px}.games{display:grid;grid-template-columns:repeat(auto-fit,min
   <h2>🎁 Choose a game</h2>
   <section class="panel" id="freeTrialPanel">
    <h2>🎡 Free Trial Wheel</h2>
-   <p>Play a game once to unlock the wheel. Spin to win 0–5 free-trial credits, then use those credits to replay any game.</p>
+   <p>Spin once per round to win 0–5 free-trial credits, then use them straight away to replay any game. When all five games, your spin and your credits are used, everything locks for 1 hour, then a new round opens.</p>
    <div class="wheelWrap"><div class="wheelPointer"></div><div class="wheel" id="freeTrialWheel"><div class="wheelLabels">
     <span style="transform:rotate(30deg) translateY(-88px)">0</span><span style="transform:rotate(90deg) translateY(-88px)">1</span><span style="transform:rotate(150deg) translateY(-88px)">2</span><span style="transform:rotate(210deg) translateY(-88px)">3</span><span style="transform:rotate(270deg) translateY(-88px)">4</span><span style="transform:rotate(330deg) translateY(-88px)">5</span>
    </div></div></div>
@@ -66,13 +66,6 @@ h2{margin:0 0 12px}.games{display:grid;grid-template-columns:repeat(auto-fit,min
   <div class="gameTop"><h2 id="gameTitle">Game</h2><button id="closeGame">Close game</button></div>
   <div id="playArea"></div>
   <p id="gameMessage" class="muted" style="color:#34495e;text-align:center"></p>
- </section>
-
- <section class="panel">
-  <h2>🧪 Testing mode</h2>
-  <p>Each game can be played once for free. After that, use free-trial credits won on the wheel to replay any game.</p>
-  <p class="notice">This is a browser-based demo. For a public launch, game history, free-trial credits and wheel results should be verified and stored securely on a server.</p>
-  <p id="unlockStatus" class="muted">Play any game once to unlock the Free Trial Wheel.</p>
  </section>
 
  <section class="panel">
@@ -102,9 +95,11 @@ h2{margin:0 0 12px}.games{display:grid;grid-template-columns:repeat(auto-fit,min
 <script>
 (() => {
  const KEY='hopmosCarnivalDemoV1';
- const initial={points:0,played:[],extra:0,lastPlayed:{},playCount:0,requests:[],freeTrials:0,freeSpinReady:false};
+ const initial={points:0,played:[],extra:0,lastPlayed:{},playCount:0,requests:[],freeTrials:0,freeSpinReady:false,lockUntil:0,lastAward:null,spun:false};
+ const CAMPAIGN_END=Date.parse('2027-01-01T00:00:00+01:00'); // end of 31 December 2026, Nigeria time
+ const LOCK_MS=60*60*1000;
  let data;
- try{data={...initial,...JSON.parse(localStorage.getItem(KEY)||'{}')};data.lastPlayed=data.lastPlayed||{};data.played=Array.isArray(data.played)?data.played:[];data.freeTrials=Number(data.freeTrials)||0;data.freeSpinReady=!!data.freeSpinReady;data.playCount=data.playCount||0}catch{data={...initial}}
+ try{data={...initial,...JSON.parse(localStorage.getItem(KEY)||'{}')};data.lastPlayed=data.lastPlayed||{};data.played=Array.isArray(data.played)?data.played:[];data.freeTrials=Number(data.freeTrials)||0;data.freeSpinReady=!!data.freeSpinReady;data.lockUntil=Number(data.lockUntil)||0;data.playCount=data.playCount||0}catch{data={...initial}}
  const $=id=>document.getElementById(id);
  const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
  const enrolledKey='hopmosCarnivalEnrolled2026';
@@ -120,35 +115,55 @@ h2{margin:0 0 12px}.games{display:grid;grid-template-columns:repeat(auto-fit,min
  };
 
  const gameNames={gift:"Santa's Gift Tap",memory:"Christmas Memory",wheel:"Lucky Christmas Wheel",snow:"Snowflake Catch",scratch:"Scratch & Reveal"};
- let activeGame=null,gameTimer=null,finishGame=null;
+ let activeGame=null,gameTimer=null,finishGame=null,spinning=false,spinCount=0;
  function hasFirstPlay(id){return Array.isArray(data.played)&&data.played.includes(id)}
- function canPlay(id){return !hasFirstPlay(id)||data.freeTrials>0}
+ function lockRemaining(){return Math.max(0,data.lockUntil-Date.now())}
+ function campaignEnded(){return Date.now()>=CAMPAIGN_END}
+ function canPlay(id){return !campaignEnded()&&lockRemaining()===0&&(!hasFirstPlay(id)||data.freeTrials>0)}
+ function canSpin(){return !campaignEnded()&&!spinning&&lockRemaining()===0&&!data.spun&&(data.freeSpinReady||data.played.length>0)}
+ // A round ends when every game, the spin and all free trials are used. One hour later a new round opens.
+ function updateRound(){
+  if(data.lockUntil&&lockRemaining()===0){
+   data.lockUntil=0;data.played=[];data.spun=false;data.freeSpinReady=true;data.lastAward=null;save();
+  }else if(!data.lockUntil&&!activeGame&&!spinning&&data.spun&&data.freeTrials<=0&&Object.keys(gameNames).every(hasFirstPlay)){
+   data.lockUntil=Date.now()+LOCK_MS;save();
+  }
+ }
  function formatRemaining(ms){const total=Math.ceil(ms/1000),m=Math.floor(total/60),sec=total%60;return m+'m '+String(sec).padStart(2,'0')+'s'}
  function render(){
+  updateRound();
+  const ended=campaignEnded(),wait=lockRemaining(),locked=wait>0,spinReady=canSpin();
   $('points').textContent=data.points.toLocaleString();
   $('played').textContent=data.playCount+' plays';
   document.querySelectorAll('[data-game]').forEach(b=>{
    const id=b.dataset.game, first=!hasFirstPlay(id);
-   b.disabled=!first&&data.freeTrials<=0;
-   b.textContent=first?'Play first free hand':(data.freeTrials>0?'Use 1 free trial':'Locked — spin the wheel');
+   b.disabled=!canPlay(id);
+   b.textContent=ended?'Campaign ended':locked?'🔒 Opens in '+formatRemaining(wait):first?'Play first free hand':(data.freeTrials>0?'Use 1 free trial':data.spun?'Played this round':'Locked — spin the wheel');
   });
-  $('freeTrials').textContent=data.freeTrials||0;
-  $('spinFreeTrial').disabled=!data.freeSpinReady;
-  $('spinFreeTrial').textContent=data.freeSpinReady?'🎡 Spin to unlock free trials':'Wheel unlocks after a game is played';
-  $('unlockStatus').textContent=data.freeTrials>0
-   ? 'You have '+data.freeTrials+' free-trial credit(s) to replay any game.'
-   : 'First plays are available once per game. Spin the wheel after playing to win replay credits.';
+  // The award is saved as soon as the spin starts, but only shown once the wheel stops.
+  $('freeTrials').textContent=data.freeTrials-(spinning?data.lastAward:0);
+  $('spinFreeTrial').disabled=!spinReady;
+  $('spinFreeTrial').textContent=spinning?'Spinning...':ended?'Campaign ended':locked?'🔒 Wheel locked — '+formatRemaining(wait):spinReady?'🎡 Spin to unlock free trials':data.spun?'Wheel used this round':'Wheel unlocks after a game is played';
+  if(!spinning){
+   const result=data.lastAward===0?'The pointer landed on 0. No free trial this time. ':data.lastAward>0?'You won '+data.lastAward+' free-trial credit(s)! ':'';
+   $('freeTrialMessage').textContent=ended?'The campaign ended on 31 December 2026. Thank you for playing!'
+    : locked?(data.lastAward===0?result:'Round complete! ')+'All games and the wheel open again in '+formatRemaining(wait)+'.'
+    : spinReady?'Your spin is ready. You get one spin per round.'
+    : data.freeTrials>0?result+'You have '+data.freeTrials+' left to replay any game.'
+    : data.spun?result+'Finish the remaining games to complete this round.'
+    : 'Play any game once to earn your first spin.';
+  }
   const eligible=data.points>=5000;
   $('cashEstimate').textContent=eligible?'You have reached the 5,000-point minimum. Cash conversion rate is subject to the published campaign rules.':'You need '+Math.max(0,5000-data.points).toLocaleString()+' more points to reach the withdrawal minimum.';
   $('convertBtn').disabled=!eligible;
  }
- function closeGame(){clearTimeout(gameTimer);activeGame=null;$('gameArea').style.display='none';}
+ function closeGame(){clearTimeout(gameTimer);activeGame=null;$('gameArea').style.display='none';render()}
  $('closeGame').onclick=closeGame;
  function finish(points,message){
   if(!activeGame)return;
   data.points+=points;data.lastPlayed[activeGame]=Date.now();data.playCount++;
   if(!hasFirstPlay(activeGame)){data.played.push(activeGame)}
-  data.freeSpinReady=true;save();
+  clearInterval(gameTimer);activeGame=null;save();
   $('gameMessage').textContent=message+' You earned '+points+' points!';
   $('playArea').innerHTML='<div><div style="font-size:3rem">🎉</div><h3>Well done!</h3><p>You earned <b>'+points+' points</b>.</p><button class="bigButton" id="doneBtn">Back to games</button></div>';
   $('doneBtn').onclick=()=>{closeGame();render()};
@@ -198,17 +213,14 @@ h2{margin:0 0 12px}.games{display:grid;grid-template-columns:repeat(auto-fit,min
   }
  }
  $('spinFreeTrial').onclick=()=>{
-  if(!data.freeSpinReady)return;
-  const button=$('spinFreeTrial'),wheel=$('freeTrialWheel');
-  data.freeSpinReady=false;button.disabled=true;button.textContent='Spinning...';save();
+  if(!canSpin())return;
   const award=Math.floor(Math.random()*6);
-  const degrees=360*5+(360-(award*60+30));
-  wheel.style.transform='rotate('+degrees+'deg)';
-  setTimeout(()=>{
-   data.freeTrials=(data.freeTrials||0)+award;
-   $('freeTrialMessage').textContent=award===0?'The pointer landed on 0. No free trial this time.':'The pointer landed on '+award+'. You won '+award+' free-trial credit(s)!';
-   save();render();
-  },3300);
+  spinning=true;spinCount++;
+  data.freeSpinReady=false;data.freeTrials+=award;data.lastAward=award;data.spun=true;
+  save();render();
+  const degrees=360*5*spinCount+(360-(award*60+30));
+  $('freeTrialWheel').style.transform='rotate('+degrees+'deg)';
+  setTimeout(()=>{spinning=false;render()},3300);
  };
  document.querySelectorAll('[data-game]').forEach(b=>b.addEventListener('click',()=>start(b.dataset.game)));
  $('convertBtn').onclick=()=>{$('withdrawForm').classList.remove('hidden');$('withdrawForm').scrollIntoView({behavior:'smooth',block:'center'})};
